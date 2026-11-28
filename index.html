@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #d9efff, #ffe0ed, #dceaff);
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 25px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(15px);
+    border: 2px solid white;
+    border-radius: 30px;
+    padding: 38px 28px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(140,130,190,0.18);
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.top-heart {
+    font-size: 55px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% {transform: scale(1.15);}
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #d879a9;
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.subtitle {
+    color: #829dc9;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.message {
+    background: linear-gradient(135deg, #fff0f6, #edf6ff);
+    padding: 23px;
+    border-radius: 20px;
+    color: #626d8e;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+.message strong {
+    color: #d879a9;
+}
+
+h2 {
+    font-size: 19px;
+    color: #8293c5;
+    margin: 23px 0 17px;
+}
+
+button {
+    border: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 7px;
+}
+
+.yes {
+    background: linear-gradient(135deg, #f3a4c7, #a9cbf5);
+    color: white;
+    box-shadow: 0 5px 15px #e9c5df;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+}
+
+.no {
+    background: #e5edff;
+    color: #829bc9;
+}
+
+#final {
+    display: none;
+    margin-top: 22px;
+    animation: appear 0.7s ease;
+}
+
+#final h1 {
+    font-size: 29px;
+}
+
+#final p {
+    color: #7c88a9;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.footer {
+    color: #b2a0c3;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-heart">💗</div>
+
+    <h1>I'm really sorry..</h1>
+
+    <p class="subtitle">A little something I made for you ♡</p>
+
+    <div class="message">
+        Hey Bhavana! 🥺<br><br>
+
+        I know I messed up, and I'm genuinely sorry.
+        I never wanted to hurt you or make you feel bad.
+
+        <br><br>
+
+        Sometimes I don't get things right, but that
+        doesn't mean I don't care.
+
+        <br><br>
+
+        You mean a lot to me, and I hope you know that.
+        I can't undo what happened, but I can promise
+        to try to do better.
+
+        <br><br>
+
+        <strong>I'm really, really sorry. 💗</strong>
+
+        <br><br>
+
+        I want to hug you so badly... 🫂
+    </div>
+
+    <h2>Can you forgive me? 🥹</h2>
+
+    <div id="buttons">
+        <button class="yes" onclick="forgive()">
+            Yes, I forgive you 💗
+        </button>
+
+        <button class="no" id="noBtn" onclick="moveNo()">
+            No 😤
+        </button>
+    </div>
+
+    <div id="final">
+        <div style="font-size:55px">🥹💖</div>
+        <h1>YAYYYY!</h1>
+        <p>
+            You just made my day! <br>
+            Thank you for giving me another chance.
+            <br><br>
+            Sending unlimited hugs, smiles and pink hearts! 
+            🩷🩵
+        </p>
+    </div>
+
+    <div class="footer">
+        Made with lots of love & a little regret ♡
+    </div>
+
+</div>
+
+<script>
+function forgive() {
+    document.getElementById("buttons").style.display = "none";
+    document.getElementById("final").style.display = "block";
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+
+    btn.style.position = "fixed";
+
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth - 20);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight - 20);
+
+    btn.style.left = Math.max(10, x) + "px";
+    btn.style.top = Math.max(10, y) + "px";
+}
+
+// Floating hearts
+const emojis = ["💗", "🩵", "💕", "✨", "🦋", "💖"];
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
